@@ -1,0 +1,11 @@
+# Python 3.12. Install a CUDA-enabled PyTorch 2.9.1 build first on the GPU host.
+torch==2.9.1
+transformers==4.57.3
+accelerate>=1.0,<2
+huggingface-hub==0.36.2
+numpy==2.3.5
+Pillow>=11,<14
+faiss-cpu>=1.10,<2
+scikit-learn>=1.6,<2
+pytorch-metric-learning>=2.8,<3
+optuna>=4,<5

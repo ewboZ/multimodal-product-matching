@@ -1,0 +1,161 @@
+{
+  "selection": {
+    "selection_rule": "Outer val standard Recall@50, tiebreak Recall@10",
+    "best_baseline": "pretrained: siglip2-text + siglip2-so400m-patch14-384",
+    "best_arcface": "ArcFace: Qwen3-Embedding-0.6B + siglip2-so400m-patch14-384",
+    "recommended": "ArcFace: Qwen3-Embedding-0.6B + siglip2-so400m-patch14-384",
+    "paired_baseline": "pretrained: Qwen3-Embedding-0.6B + siglip2-so400m-patch14-384",
+    "benchmark_split_sha256": "1e9a386aab13be02d37cd0d3df279c5ae90323ef429845d13e1a6e798e1e7de5"
+  },
+  "outer_val_queries": 3304,
+  "outer_test_queries": 3407,
+  "gallery": 34250,
+  "outer_val": {
+    "pretrained: Qwen3-Embedding-0.6B": {
+      "recall@10": 0.7435624681148688,
+      "capped_normalized@10": 0.7729147449940427,
+      "recall@50": 0.8878722201261957,
+      "capped_normalized@50": 0.8878722201261957,
+      "recall@200": 0.9389363383497925,
+      "capped_normalized@200": 0.9389363383497925
+    },
+    "pretrained: multilingual-e5-large-instruct": {
+      "recall@10": 0.6941029443916454,
+      "capped_normalized@10": 0.7251313943656559,
+      "recall@50": 0.8483408974305463,
+      "capped_normalized@50": 0.8483408974305463,
+      "recall@200": 0.9145389847392922,
+      "capped_normalized@200": 0.9145389847392922
+    },
+    "pretrained: siglip2-text": {
+      "recall@10": 0.7677662184905981,
+      "capped_normalized@10": 0.800636794265729,
+      "recall@50": 0.9147683044181921,
+      "capped_normalized@50": 0.9147683044181921,
+      "recall@200": 0.9576805828263509,
+      "capped_normalized@200": 0.9576805828263509
+    },
+    "pretrained: siglip2-so400m-patch14-384": {
+      "recall@10": 0.8365349736801376,
+      "capped_normalized@10": 0.8739697432645376,
+      "recall@50": 0.960275502769943,
+      "capped_normalized@50": 0.960275502769943,
+      "recall@200": 0.9836674859979945,
+      "capped_normalized@200": 0.9836674859979945
+    },
+    "pretrained: siglip-so400m-patch14-384": {
+      "recall@10": 0.822634989815204,
+      "capped_normalized@10": 0.8599086244667358,
+      "recall@50": 0.9464078659757152,
+      "capped_normalized@50": 0.9464078659757152,
+      "recall@200": 0.97020247332369,
+      "capped_normalized@200": 0.97020247332369
+    },
+    "pretrained: Qwen3-Embedding-0.6B + siglip2-so400m-patch14-384": {
+      "recall@10": 0.8666826221893938,
+      "capped_normalized@10": 0.9028451564241515,
+      "recall@50": 0.976405996190151,
+      "capped_normalized@50": 0.976405996190151,
+      "recall@200": 0.9932405165456014,
+      "capped_normalized@200": 0.9932405165456014
+    },
+    "pretrained: multilingual-e5-large-instruct + siglip2-so400m-patch14-384": {
+      "recall@10": 0.8647494086036862,
+      "capped_normalized@10": 0.9036401283677312,
+      "recall@50": 0.9762991964332237,
+      "capped_normalized@50": 0.9762991964332237,
+      "recall@200": 0.9922551789077213,
+      "capped_normalized@200": 0.9922551789077213
+    },
+    "pretrained: siglip2-text + siglip2-so400m-patch14-384": {
+      "recall@10": 0.8654181109247684,
+      "capped_normalized@10": 0.9031048224374496,
+      "recall@50": 0.9806525266785887,
+      "capped_normalized@50": 0.9806525266785887,
+      "recall@200": 0.99342631826742,
+      "capped_normalized@200": 0.99342631826742
+    },
+    "pretrained: Qwen3-Embedding-0.6B + siglip-so400m-patch14-384": {
+      "recall@10": 0.8636525969817922,
+      "capped_normalized@10": 0.9002717965717361,
+      "recall@50": 0.972219930029469,
+      "capped_normalized@50": 0.972219930029469,
+      "recall@200": 0.9911055546383937,
+      "capped_normalized@200": 0.9911055546383937
+    },
+    "ArcFace: Qwen3-Embedding-0.6B + siglip2-so400m-patch14-384": {
+      "recall@10": 0.8856141933403645,
+      "capped_normalized@10": 0.9227886352281025,
+      "recall@50": 0.9865565327982425,
+      "capped_normalized@50": 0.9865565327982425,
+      "recall@200": 0.9953490718321226,
+      "capped_normalized@200": 0.9953490718321226
+    },
+    "ArcFace: siglip2-text + siglip2-so400m-patch14-384": {
+      "recall@10": 0.8816058414558432,
+      "capped_normalized@10": 0.9190166320765595,
+      "recall@50": 0.9858492613789225,
+      "capped_normalized@50": 0.9858492613789225,
+      "recall@200": 0.9949707425343018,
+      "capped_normalized@200": 0.9949707425343018
+    }
+  },
+  "outer_test": {
+    "pretrained: siglip2-text + siglip2-so400m-patch14-384": {
+      "recall@10": 0.8640419039665469,
+      "capped_normalized@10": 0.9009736024338314,
+      "recall@50": 0.9694780454091552,
+      "capped_normalized@50": 0.9694780454091552,
+      "recall@200": 0.9903440185538891,
+      "capped_normalized@200": 0.9903440185538891
+    },
+    "pretrained: Qwen3-Embedding-0.6B + siglip2-so400m-patch14-384": {
+      "recall@10": 0.8590688907571389,
+      "capped_normalized@10": 0.8960032100111349,
+      "recall@50": 0.9706219190100491,
+      "capped_normalized@50": 0.9706219190100491,
+      "recall@200": 0.9894276510134433,
+      "capped_normalized@200": 0.9894276510134433
+    },
+    "ArcFace: Qwen3-Embedding-0.6B + siglip2-so400m-patch14-384": {
+      "recall@10": 0.8813898499040113,
+      "capped_normalized@10": 0.9183321220083768,
+      "recall@50": 0.9799914826673329,
+      "capped_normalized@50": 0.9799914826673329,
+      "recall@200": 0.9927960610425561,
+      "capped_normalized@200": 0.9927960610425561
+    }
+  },
+  "test_overlap_with_ft2_train": {
+    "queries": 3407,
+    "excluded_queries": 18,
+    "shared_image_sha256": 2,
+    "shared_titles": 15
+  },
+  "outer_test_filtered_queries": {
+    "pretrained: siglip2-text + siglip2-so400m-patch14-384": {
+      "recall@10": 0.8645728887756797,
+      "capped_normalized@10": 0.9016953776691163,
+      "recall@50": 0.969611006405722,
+      "capped_normalized@50": 0.969611006405722,
+      "recall@200": 0.9905878050200945,
+      "capped_normalized@200": 0.9905878050200945
+    },
+    "pretrained: Qwen3-Embedding-0.6B + siglip2-so400m-patch14-384": {
+      "recall@10": 0.8599523620434986,
+      "capped_normalized@10": 0.897074803168046,
+      "recall@50": 0.9708146049716894,
+      "capped_normalized@50": 0.9708146049716894,
+      "recall@200": 0.9896665703755684,
+      "capped_normalized@200": 0.9896665703755684
+    },
+    "ArcFace: Qwen3-Embedding-0.6B + siglip2-so400m-patch14-384": {
+      "recall@10": 0.882116920801709,
+      "capped_normalized@10": 0.9192419920658339,
+      "recall@50": 0.9801802836965486,
+      "capped_normalized@50": 0.9801802836965486,
+      "recall@200": 0.9930528710451427,
+      "capped_normalized@200": 0.9930528710451427
+    }
+  }
+}

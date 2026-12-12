@@ -1,0 +1,254 @@
+{
+  "scope": "outer",
+  "split_sha256": "1e9a386aab13be02d37cd0d3df279c5ae90323ef429845d13e1a6e798e1e7de5",
+  "gallery": 34250,
+  "pymilvus": "3.0.4",
+  "milvus_lite": "3.2.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "batch_size": 32,
+  "metric_type": "IP",
+  "category_filter": false,
+  "exclude_self": true,
+  "results": {
+    "FLAT": {
+      "build_and_load_s": 0.5817727079993347,
+      "index": {
+        "index_type": "FLAT",
+        "metric_type": "IP",
+        "field_name": "embedding",
+        "index_name": "embedding",
+        "total_rows": 34250,
+        "indexed_rows": 34250,
+        "pending_index_rows": 0,
+        "state": "Finished"
+      },
+      "build_params": {},
+      "search_params": {},
+      "indexed_segments": 3,
+      "val": {
+        "queries": 3304,
+        "flat_top50_overlap": 1.0,
+        "recall@10": 0.8856141933403645,
+        "recall@50": 0.9865565327982425,
+        "single_query_ms_p50": 31.409562498083687,
+        "single_query_ms_p95": 32.30495829939172,
+        "single_calls": 192,
+        "batch_ms_per_query": 9.162824177663195
+      },
+      "test": {
+        "queries": 3407,
+        "flat_top50_overlap": 1.0,
+        "recall@10": 0.8813898499040113,
+        "recall@50": 0.9799914826673329,
+        "single_query_ms_p50": 31.590041999152163,
+        "single_query_ms_p95": 32.98409199978778,
+        "single_calls": 192,
+        "batch_ms_per_query": 9.144650364249904
+      },
+      "test_overlap_filtered": {
+        "queries": 3389,
+        "recall@10": 0.882116920801709,
+        "recall@50": 0.9801802836965486
+      }
+    },
+    "HNSW_ef64": {
+      "build_and_load_s": 38.489761000000726,
+      "index": {
+        "index_type": "HNSW",
+        "metric_type": "IP",
+        "params": {
+          "M": 32,
+          "efConstruction": 200
+        },
+        "field_name": "embedding",
+        "index_name": "embedding",
+        "total_rows": 34250,
+        "indexed_rows": 34250,
+        "pending_index_rows": 0,
+        "state": "Finished"
+      },
+      "build_params": {
+        "M": 32,
+        "efConstruction": 200
+      },
+      "search_params": {
+        "ef": 64
+      },
+      "indexed_segments": 3,
+      "val": {
+        "queries": 3304,
+        "flat_top50_overlap": 0.9958414043583536,
+        "recall@10": 0.8855536606527132,
+        "recall@50": 0.9864960001105911,
+        "single_query_ms_p50": 13.218832998973085,
+        "single_query_ms_p95": 13.533097700019425,
+        "single_calls": 192,
+        "batch_ms_per_query": 9.486143777844662
+      },
+      "test": {
+        "queries": 3407,
+        "flat_top50_overlap": 0.9942999706486645,
+        "recall@10": 0.8814632282427256,
+        "recall@50": 0.9799914826673329,
+        "single_query_ms_p50": 13.301603999934741,
+        "single_query_ms_p95": 13.974772949404723,
+        "single_calls": 192,
+        "batch_ms_per_query": 9.686432332843868
+      },
+      "test_overlap_filtered": {
+        "queries": 3389,
+        "recall@10": 0.8821906888748869,
+        "recall@50": 0.9801802836965486
+      }
+    },
+    "HNSW_ef128": {
+      "build_and_load_s": 38.489761000000726,
+      "index": {
+        "index_type": "HNSW",
+        "metric_type": "IP",
+        "params": {
+          "M": 32,
+          "efConstruction": 200
+        },
+        "field_name": "embedding",
+        "index_name": "embedding",
+        "total_rows": 34250,
+        "indexed_rows": 34250,
+        "pending_index_rows": 0,
+        "state": "Finished"
+      },
+      "build_params": {
+        "M": 32,
+        "efConstruction": 200
+      },
+      "search_params": {
+        "ef": 128
+      },
+      "indexed_segments": 3,
+      "val": {
+        "queries": 3304,
+        "flat_top50_overlap": 0.9992917675544795,
+        "recall@10": 0.8856141933403645,
+        "recall@50": 0.9865565327982425,
+        "single_query_ms_p50": 14.499249997243169,
+        "single_query_ms_p95": 14.941556250778376,
+        "single_calls": 192,
+        "batch_ms_per_query": 10.59747114588399
+      },
+      "test": {
+        "queries": 3407,
+        "flat_top50_overlap": 0.9989374816554153,
+        "recall@10": 0.8813898499040113,
+        "recall@50": 0.9799914826673329,
+        "single_query_ms_p50": 14.692458498757333,
+        "single_query_ms_p95": 15.827702599563054,
+        "single_calls": 192,
+        "batch_ms_per_query": 10.5856719131198
+      },
+      "test_overlap_filtered": {
+        "queries": 3389,
+        "recall@10": 0.882116920801709,
+        "recall@50": 0.9801802836965486
+      }
+    },
+    "IVF_FLAT_nprobe8": {
+      "build_and_load_s": 0.8411030829993251,
+      "index": {
+        "index_type": "IVF_FLAT",
+        "metric_type": "IP",
+        "params": {
+          "nlist": 64
+        },
+        "field_name": "embedding",
+        "index_name": "embedding",
+        "total_rows": 34250,
+        "indexed_rows": 34250,
+        "pending_index_rows": 0,
+        "state": "Finished"
+      },
+      "build_params": {
+        "nlist": 64
+      },
+      "search_params": {
+        "nprobe": 8
+      },
+      "indexed_segments": 3,
+      "val": {
+        "queries": 3304,
+        "flat_top50_overlap": 0.9033535108958838,
+        "recall@10": 0.8794726477390732,
+        "recall@50": 0.9800180853699646,
+        "single_query_ms_p50": 12.240333500812994,
+        "single_query_ms_p95": 13.361885898120818,
+        "single_calls": 192,
+        "batch_ms_per_query": 9.074967072941742
+      },
+      "test": {
+        "queries": 3407,
+        "flat_top50_overlap": 0.9025887877898444,
+        "recall@10": 0.8783721657243811,
+        "recall@50": 0.9741536243364455,
+        "single_query_ms_p50": 12.875770500613726,
+        "single_query_ms_p95": 13.259903799189487,
+        "single_calls": 192,
+        "batch_ms_per_query": 9.12583884913339
+      },
+      "test_overlap_filtered": {
+        "queries": 3389,
+        "recall@10": 0.8790832087922669,
+        "recall@50": 0.9743114187413012
+      }
+    },
+    "IVF_FLAT_nprobe16": {
+      "build_and_load_s": 0.8411030829993251,
+      "index": {
+        "index_type": "IVF_FLAT",
+        "metric_type": "IP",
+        "params": {
+          "nlist": 64
+        },
+        "field_name": "embedding",
+        "index_name": "embedding",
+        "total_rows": 34250,
+        "indexed_rows": 34250,
+        "pending_index_rows": 0,
+        "state": "Finished"
+      },
+      "build_params": {
+        "nlist": 64
+      },
+      "search_params": {
+        "nprobe": 16
+      },
+      "indexed_segments": 3,
+      "val": {
+        "queries": 3304,
+        "flat_top50_overlap": 0.946180387409201,
+        "recall@10": 0.8842269859150216,
+        "recall@50": 0.9851541922009865,
+        "single_query_ms_p50": 12.747125001624227,
+        "single_query_ms_p95": 13.11518574893853,
+        "single_calls": 192,
+        "batch_ms_per_query": 9.829959985472009
+      },
+      "test": {
+        "queries": 3407,
+        "flat_top50_overlap": 0.9467508071617259,
+        "recall@10": 0.8804114720544858,
+        "recall@50": 0.9774923387479512,
+        "single_query_ms_p50": 12.898374998258078,
+        "single_query_ms_p95": 13.709921049485274,
+        "single_calls": 192,
+        "batch_ms_per_query": 9.808938753448938
+      },
+      "test_overlap_filtered": {
+        "queries": 3389,
+        "recall@10": 0.88113334649267,
+        "recall@50": 0.977667866070897
+      }
+    }
+  },
+  "arcface_checkpoint_sha256": "f96c41df9d4486f0f3be6b226ad379eaf55da5e808964732139382cacf5f5bc4",
+  "faiss_cpu": "1.16.1",
+  "embeddings": "Qwen3 + SigLIP 2 ArcFace"
+}

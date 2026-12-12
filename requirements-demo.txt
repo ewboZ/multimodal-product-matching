@@ -1,0 +1,4 @@
+-r requirements.txt
+gradio==5.50.0
+pymilvus==3.0.4
+milvus-lite==3.2.2

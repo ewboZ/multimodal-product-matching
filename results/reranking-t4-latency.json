@@ -1,0 +1,21 @@
+{
+  "gpu": "Tesla T4",
+  "split_sha256": "1e9a386aab13be02d37cd0d3df279c5ae90323ef429845d13e1a6e798e1e7de5",
+  "candidates_per_query": 10,
+  "queries": [
+    {
+      "posting_id": "train_2049855266",
+      "diff_reuse_query_ms": 12.364064808934927,
+      "diff_fresh_query_ms": 88.20054912939668,
+      "qwen_fresh_query_ms": 3719.7282682172954,
+      "qwen_candidate_cache_ms": 28157.17235999182
+    },
+    {
+      "posting_id": "train_1092092312",
+      "diff_reuse_query_ms": 13.670872896909714,
+      "diff_fresh_query_ms": 65.07543195039034,
+      "qwen_fresh_query_ms": 3643.212736118585,
+      "qwen_candidate_cache_ms": 27183.93916543573
+    }
+  ]
+}
