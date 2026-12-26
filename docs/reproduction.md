@@ -90,3 +90,17 @@ python scripts/product_matching_demo.py --port 8766
 3. 切换 **Ma Glow 护肤品 · 易混候选**。两路各有 1 条通过，但按原标签属于其他组。用于说明高分候选仍需核对品牌和规格。
 
 验收另外对 8 条固定种子的随机刊登运行了双路检索。空白图片与无关标题的负控，两路均显示「暂无候选通过阈值」。
+
+## 4. 复核 T4 精排计时
+
+在仓库根目录运行以下命令。复算仅需 Python 3.9 或更高版本的标准库，通常几秒内即可完成。
+
+```bash
+python3 scripts/verify_t4_top10.py
+```
+
+- [timings.csv](../results/t4-top10/timings.csv) 包含两个模型各 64 行，`index` 是固定测试清单的行号（0–63）。`ms1`、`ms2`、`ms3` 记录三次独立调用的耗时，单位为毫秒。先重算每行中位数，再从每模型 64 个中位数计算 Mean、P50、P95、Min、Max。P95 在排序后第 60 和 61 个值之间线性插值，后一个值的权重为 0.85。
+- [validation.csv](../results/t4-top10/validation.csv) 有 1,280 行。按 `model`、`index`、`candidate_rank` 唯一定位商品对，其中 `candidate_rank` 表示最初的召回次序（1–10）。`direct_score` 是每条查询重新计算候选特征的得分，`cached_1` 到 `cached_3` 是三次正式请求的得分。脚本检查三次分数是否一致，再对比阈值判定、首位、完整排序和分差。分数相同按召回顺序排列。
+- [summary.json](../results/t4-top10/summary.json) 保存统计、候选准备时间、环境和输入指纹。键名 `diff` 对应 SigLIP 2 图文同款分类器，`qwen` 对应 Qwen3-VL-Reranker-2B LoRA。`archived_f1` 取自原始离线对照，`online_f1` 来自缓存计时路径，`direct_f1` 来自即时重算。此次发布按位置对齐商品对，省略原始刊登 ID 和标签。复算 Group F1 还需原始同款组及完整图库的同组数量。
+
+仓库内的复核脚本只读取已发布的计时和分数。重新采集 GPU 时间需要另备计时程序，并先按第 2 节准备模型和特征。在 `scoring_subset.json` 中取测试行，用 `candidates.npz` 按查询核对前 10 个候选的 ID 和顺序。Diff 使用已有图库向量，Qwen 按图片去重保存视觉编码器和 DeepStack 的输出。候选准备结束后，将两路特征分别驻留在 GPU。查询不能命中候选特征缓存。两种模型分别预热、同步、测量并保留三轮记录。详细边界见[精排计时实验](experiment-report.md#t4-推理与候选图缓存)。

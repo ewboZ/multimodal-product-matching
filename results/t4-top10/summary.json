@@ -1,0 +1,171 @@
+{
+  "split": "1e9a386aab13be02d37cd0d3df279c5ae90323ef429845d13e1a6e798e1e7de5",
+  "n": 64,
+  "k": 10,
+  "repeats": 3,
+  "unit": "ms",
+  "models": {
+    "diff": {
+      "ms": {
+        "mean": 67.92895393846266,
+        "p50": 67.08841949875932,
+        "p95": 73.28763859550236,
+        "min": 62.349579005967826,
+        "max": 75.32889701542445
+      },
+      "threshold": 0.6643027806282044,
+      "archived_f1": 0.7174396170394647,
+      "online_f1": 0.7183076725950202,
+      "direct_f1": 0.7183076725950202,
+      "direct_comparisons": [
+        {
+          "max_abs": 0.0009149610996246338,
+          "mean_abs": 0.00010743058373918757,
+          "exact_pairs": 1,
+          "decision_changes": 0,
+          "top1_changes": 0,
+          "order_changes": 0
+        },
+        {
+          "max_abs": 0.0009149610996246338,
+          "mean_abs": 0.00010743058373918757,
+          "exact_pairs": 1,
+          "decision_changes": 0,
+          "top1_changes": 0,
+          "order_changes": 0
+        },
+        {
+          "max_abs": 0.0009149610996246338,
+          "mean_abs": 0.00010743058373918757,
+          "exact_pairs": 1,
+          "decision_changes": 0,
+          "top1_changes": 0,
+          "order_changes": 0
+        }
+      ],
+      "repeat_comparisons": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "exact_pairs": 640,
+          "decision_changes": 0,
+          "top1_changes": 0,
+          "order_changes": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "exact_pairs": 640,
+          "decision_changes": 0,
+          "top1_changes": 0,
+          "order_changes": 0
+        }
+      ],
+      "archive_comparison": {
+        "max_abs": 0.0021129250526428223,
+        "mean_abs": 0.0002622153260745108,
+        "exact_pairs": 0,
+        "decision_changes": 1,
+        "top1_changes": 0,
+        "order_changes": 2
+      },
+      "prep": {
+        "gather_ms": 0.15142300981096923,
+        "postings": 625,
+        "rebuild_ms": 43370.61387888389
+      }
+    },
+    "qwen": {
+      "ms": {
+        "mean": 3731.8007279068297,
+        "p50": 3731.1317045096075,
+        "p95": 3809.2315011046594,
+        "min": 3638.911771995481,
+        "max": 3829.475550999632
+      },
+      "threshold": 0.5544704794883728,
+      "archived_f1": 0.7261791207507222,
+      "online_f1": 0.7245765566481581,
+      "direct_f1": 0.7261791207507222,
+      "direct_comparisons": [
+        {
+          "max_abs": 0.019397974014282227,
+          "mean_abs": 0.0005931542837060988,
+          "exact_pairs": 311,
+          "decision_changes": 1,
+          "top1_changes": 1,
+          "order_changes": 10
+        },
+        {
+          "max_abs": 0.019397974014282227,
+          "mean_abs": 0.0005931542837060988,
+          "exact_pairs": 311,
+          "decision_changes": 1,
+          "top1_changes": 1,
+          "order_changes": 10
+        },
+        {
+          "max_abs": 0.019397974014282227,
+          "mean_abs": 0.0005931542837060988,
+          "exact_pairs": 311,
+          "decision_changes": 1,
+          "top1_changes": 1,
+          "order_changes": 10
+        }
+      ],
+      "repeat_comparisons": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "exact_pairs": 640,
+          "decision_changes": 0,
+          "top1_changes": 0,
+          "order_changes": 0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "exact_pairs": 640,
+          "decision_changes": 0,
+          "top1_changes": 0,
+          "order_changes": 0
+        }
+      ],
+      "archive_comparison": {
+        "max_abs": 0.0195046067237854,
+        "mean_abs": 0.000633331910285051,
+        "exact_pairs": 299,
+        "decision_changes": 1,
+        "top1_changes": 0,
+        "order_changes": 14
+      },
+      "prep": {
+        "images": 601,
+        "vision_ms": 1665089.7562898463
+      }
+    }
+  },
+  "qwen_over_diff": {
+    "mean": 54.93682018550581,
+    "p50": 55.615137938651365,
+    "p95": 51.976452974955464,
+    "min": 58.36305280661447,
+    "max": 50.83673998592471
+  },
+  "qwen_minus_diff_ms": {
+    "mean": 3663.871773968367,
+    "p50": 3664.043285010848,
+    "p95": 3735.943862509157,
+    "min": 3576.5621929895133,
+    "max": 3754.1466539842077
+  },
+  "environment": {
+    "gpu": "Tesla T4",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "subset_sha256": "494d435351723530a46cb668e42d3b57378e30cae219d5ebe76ce0aa62a7cac7",
+    "adapter_sha256": "44c49a106714e15bb3f0cf4293498abf06a847c61bec8372c00798396267465a",
+    "diff_sha256": "0972bb3ef64fcbba61bbd192a87801075d3dae755cb04b59b6f6826ba56b7067",
+    "transformers": "4.57.3"
+  }
+}
