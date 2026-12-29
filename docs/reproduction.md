@@ -63,6 +63,9 @@ python scripts/score_rerank_comparison.py report
 
 ## 3. 同款识别 Demo
 
+[**查看完整操作视频**](https://raw.githubusercontent.com/ewboZ/multimodal-product-matching/main/docs/media/gradio-demo.mp4) · MP4，1 分 50 秒，1440 × 900，中文操作字幕 · [按时间查看样例与预期结果](experiment-report.md#gradio-操作实录)
+
+
 ```bash
 python -m pip install -r requirements-demo.txt
 python scripts/product_matching_demo.py --port 8766

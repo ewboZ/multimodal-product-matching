@@ -8,6 +8,14 @@
 
 [实验报告](docs/experiment-report.md) · [数据与复现](docs/reproduction.md) · [T4 逐条计时](results/t4-top10/timings.csv) · [模型与索引结果](results/)
 
+## Gradio 操作实录
+
+[**查看完整操作视频**](https://raw.githubusercontent.com/ewboZ/multimodal-product-matching/main/docs/media/gradio-demo.mp4) · MP4，1 分 50 秒，1440 × 900，中文操作字幕
+
+[![Gradio 录屏预览：全库检索、候选精判、双路对比和自定义上传](docs/media/gradio-preview.gif)](https://raw.githubusercontent.com/ewboZ/multimodal-product-matching/main/docs/media/gradio-demo.mp4)
+
+点击预览图打开完整视频。**00:17** 查看精判如何改变排名，**00:36** 查看类目过滤造成的漏检，**01:03** 从自己的图片开始查询。[全部章节与结果说明](docs/experiment-report.md#gradio-操作实录)
+
 ## 从哪里开始
 
 | 目标 | 入口 | 需要准备 |
