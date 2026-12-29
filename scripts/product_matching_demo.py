@@ -395,6 +395,8 @@ def build_demo(service, classifier):
             with gr.Accordion(f"{label} · 精判结果", visible=False, elem_classes=["match-route"]) as panel:
                 cards = gr.Gallery(label="前 8 条候选图片", columns=4, object_fit="contain", height=330, elem_classes=["match-cards"])
                 table = gr.Dataframe(headers=CANDIDATE_HEADERS, interactive=False, label="全部精判候选", elem_classes=["match-table"],
+                                     wrap=True, max_height=535,
+                                     column_widths=["8%", "33%", "18%", "9%", "11%", "11%", "10%"],
                                      datatype=["number", "str", "str", "number", "number", "number", "str"])
             outputs.extend((panel, cards, table))
 
