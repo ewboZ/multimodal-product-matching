@@ -41,7 +41,9 @@ class ProjectionMLP(nn.Module):
                                           self.text_proj(text[b]), self.img_proj(image[b])), dim=1)).flatten()
 
 
-class Diff(nn.Sequential):
+class SymmetricPairClassifier(nn.Sequential):
+    """Compare the two listings using absolute differences and elementwise products."""
+
     def forward(self, vectors, a, b):
         return pair_features(super().forward, vectors, a, b)
 
@@ -50,8 +52,10 @@ def make_head(name, vectors):
     dims = [v.shape[1] for v in vectors]
     if name == "projection_mlp":
         return ProjectionMLP(*dims)
-    return Diff(nn.Linear(2 * sum(dims), 256), nn.LayerNorm(256), nn.GELU(),
-                nn.Dropout(0.1), nn.Linear(256, 1))
+    return SymmetricPairClassifier(
+        nn.Linear(2 * sum(dims), 256), nn.LayerNorm(256), nn.GELU(),
+        nn.Dropout(0.1), nn.Linear(256, 1),
+    )
 
 
 def pair_key(a, b):
@@ -152,10 +156,10 @@ def fit(name, sampler, vectors, val, labels, total, examples_by_epoch, miner, sp
     model.load_state_dict(best["weights"])
     fwd, latency = timed_score(model, vectors, q, ranks)
     rev = score(model, vectors, q, ranks, reverse=True)
-    diff = np.abs(fwd - rev)
+    swap_error = np.abs(fwd - rev)
     best.update(spec=spec, history=history, params=sum(p.numel() for p in model.parameters()),
-                validation_ms=latency, swap_mean=float(diff.mean()), swap_p95=float(np.quantile(diff, .95)),
-                swap_max=float(diff.max()))
+                validation_ms=latency, swap_mean=float(swap_error.mean()), swap_p95=float(np.quantile(swap_error, .95)),
+                swap_max=float(swap_error.max()))
     save_checkpoint(path, best)
     return best
 
@@ -250,6 +254,7 @@ def main():
     spec = {"version": 1, "benchmark": digest, "candidate_sha256": sha256(OUT / "candidates.npz"),
             "encoders": list(vector_names), "seed": SEED, "epochs": EPOCHS, "temperature": TEMPERATURE}
     args = (vectors, archive["val"], labels, total, examples, miner, spec)
+    # Keep the historical "diff" result key for archived ablation comparisons.
     heads = {name: fit(name, "uniform", *args) for name in ("diff", "projection_mlp")}
     pick = lambda record: record["validation"]["group_f1"]
     first = max(heads.values(), key=pick)

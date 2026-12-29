@@ -6,7 +6,8 @@ from pathlib import Path
 from statistics import mean, median
 
 RESULTS = Path(__file__).resolve().parents[1] / "results" / "t4-top10"
-MODELS = ("diff", "qwen")
+# Keep the original keys for CSV and JSON lookup.
+MODELS = {"diff": "轻量图文同款分类器", "qwen": "Qwen3-VL-Reranker-2B LoRA"}
 QUERIES = range(64)
 CANDIDATES = range(1, 11)
 
@@ -63,6 +64,9 @@ def check(actual, expected):
 
 def main():
     summary = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
+    if (summary["n"], summary["k"], summary["repeats"], summary["unit"]) != (
+            len(QUERIES), len(CANDIDATES), 3, "ms"):
+        raise ValueError("Summary protocol does not match the published experiment")
     times = read_csv("timings.csv", ["index"])
     pairs = read_csv("validation.csv", ["index", "candidate_rank"])
     if set(times) != {(m, i) for m in MODELS for i in QUERIES}:
@@ -71,6 +75,8 @@ def main():
         raise ValueError("Expected ten candidate scores per query and model")
 
     stats = {}
+    query_count = len(QUERIES)
+    pair_count = query_count * len(CANDIDATES)
     for model in MODELS:
         target = summary["models"][model]
         medians = []
@@ -84,13 +90,20 @@ def main():
         check(stats[model], target["ms"])
         subset = {(i, j): pairs[model, i, j] for i in QUERIES for j in CANDIDATES}
         changes = consistency(subset, target["threshold"])
+        if len(target["direct_comparisons"]) != summary["repeats"]:
+            raise ValueError(f"Expected one comparison per repeat for {model}")
         for comparison in target["direct_comparisons"]:
             check(changes, comparison)
-        print(model, "ms", {key: round(x, 2) for key, x in stats[model].items()})
-        print("  changes vs fresh candidates:", changes)
+        values = {key: round(value, 2) for key, value in stats[model].items()}
+        print(MODELS[model], "单查询精排耗时（ms）", values)
+        print(f"  与即时重算相比：判定变化 {changes['decision_changes']}/{pair_count} 对，"
+              f"首位变化 {changes['top1_changes']}/{query_count} 条，完整排序变化 {changes['order_changes']}/{query_count} 条，"
+              f"最大绝对分差 {changes['max_abs']:.6f}")
     ratios = {key: stats["qwen"][key] / value for key, value in stats["diff"].items()}
     check(ratios, summary["qwen_over_diff"])
-    print(f"Qwen / Diff P50: {ratios['p50']:.2f}x")
+    gaps = {key: stats["qwen"][key] - value for key, value in stats["diff"].items()}
+    check(gaps, summary["qwen_minus_diff_ms"])
+    print(f"Qwen 精排耗时中位数是同款分类器的 {ratios['p50']:.2f} 倍")
 
 
 if __name__ == "__main__":
